@@ -27,7 +27,8 @@ python3 -m http.server 8000
 ├── styles.css        # 样式与深浅色主题
 ├── main.js           # 主题切换、复制群号等
 ├── assets/
-│   └── avatar.png    # 组织头像（来自 open-lit/.github 仓库）
+│   ├── avatar.png    # 组织头像（来自 open-lit/.github 仓库）
+│   └── qq-qr.png     # QQ 群二维码
 ├── .nojekyll
 └── README.md
 ```
@@ -36,6 +37,8 @@ python3 -m http.server 8000
 
 - 组织头像来源：`open-lit/.github` 仓库 `profile/assets/avatar.png`
 - QQ 群号：1141421031
+- QQ 加群链接：<https://qm.qq.com/q/D5Ee8uf2q6>
+- QQ 群二维码：`assets/qq-qr.png`（由群邀请二维码裁剪压缩而来，仅裁剪背景并缩放）
 - 当前维护项目：[lit-koi](https://github.com/open-lit/lit-koi)（洛理Lite / 洛鲤）
 
 ## 声明

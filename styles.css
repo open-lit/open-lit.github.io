@@ -518,6 +518,10 @@ a {
   color: var(--text-muted);
 }
 
+.hero-hint .nowrap {
+  white-space: nowrap;
+}
+
 .inline-code {
   display: inline-block;
   padding: 1px 8px;
@@ -854,15 +858,23 @@ a {
 /* ---------- Join ---------- */
 .join-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
   gap: 20px;
   align-items: stretch;
+}
+
+.join-col {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+  min-width: 0;
 }
 
 .join-card {
   display: flex;
   flex-direction: column;
-  padding: 28px 26px;
+  min-width: 0;
+  padding: 26px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -880,9 +892,9 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: none;
   width: 44px;
   height: 44px;
-  margin-bottom: 18px;
   border: 1px solid var(--accent-soft-2);
   border-radius: 13px;
   background: var(--accent-soft);
@@ -898,10 +910,38 @@ a {
 }
 
 .join-card p {
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   font-size: 0.94rem;
   line-height: 1.78;
   color: var(--text-muted);
+}
+
+/* 左侧两张卡片：桌面端图标在左、内容在右 */
+.join-col .join-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+  padding: 24px 26px;
+}
+
+.join-col .join-icon {
+  grid-row: 1 / span 3;
+}
+
+.join-col .join-card h3 {
+  grid-column: 2;
+  margin: 2px 0 4px;
+}
+
+.join-col .join-card p {
+  grid-column: 2;
+  margin: 0 0 12px;
+}
+
+.join-col .text-link {
+  grid-column: 2;
+  margin-top: 0;
 }
 
 .text-link {
@@ -931,23 +971,73 @@ a {
   transform: translate(2px, -2px);
 }
 
-.qq-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
-  margin-top: auto;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--surface-2);
+/* QQ 群卡片：二维码 + 群号 + 加入链接 */
+.join-card-qq {
+  display: grid;
+  grid-template-columns: auto minmax(0, 360px);
+  grid-template-areas:
+    "head head"
+    "qr info";
+  justify-content: center;
+  align-content: space-between;
+  gap: 22px;
+  padding: 28px;
 }
 
-.qq-info {
+.qq-head {
+  grid-area: head;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.qq-head-text {
+  min-width: 0;
+}
+
+.qq-head-text h3 {
+  margin: 2px 0 4px;
+}
+
+.qq-head-text p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.qq-qr {
+  grid-area: qr;
+  align-self: center;
+  display: block;
+  width: 176px;
+  height: 176px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #21262a;
+  box-shadow: 0 16px 30px -18px rgba(10, 20, 50, 0.5);
+  transition: transform 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.qq-qr:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 34px -18px rgba(10, 20, 50, 0.55);
+}
+
+.qq-qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qq-info-col {
+  grid-area: info;
+  align-self: center;
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  margin-right: auto;
   min-width: 0;
 }
 
@@ -955,16 +1045,41 @@ a {
   font-size: 0.76rem;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
 }
 
 .qq-number {
-  font-size: 1.24rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0.01em;
   color: var(--text);
+}
+
+.qq-tip {
+  margin: 8px 0 14px;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.qq-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.qq-actions .btn {
+  width: 100%;
+}
+
+.qq-join-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  gap: 6px;
+  font-size: 0.92rem;
 }
 
 .copy-btn .icon-check {
@@ -1127,58 +1242,131 @@ a {
   }
 }
 
+@media (max-width: 1000px) {
+  .join-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .join-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 16px;
+  }
+
+  .join-col .join-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 22px;
+  }
+
+  .join-col .join-icon {
+    margin-bottom: 16px;
+  }
+
+  .join-col .join-card h3 {
+    margin: 0 0 6px;
+  }
+
+  .join-col .join-card p {
+    margin: 0 0 16px;
+  }
+
+  .join-col .text-link {
+    margin-top: auto;
+  }
+
+  /* QQ 卡片：文字在左、二维码在右的横向布局 */
+  .join-card-qq {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head qr"
+      "info qr";
+    justify-content: stretch;
+    align-content: center;
+    align-items: center;
+    column-gap: 36px;
+    row-gap: 14px;
+    padding: 28px 30px;
+  }
+
+  .qq-qr {
+    justify-self: end;
+    width: clamp(150px, 24vw, 184px);
+    height: clamp(150px, 24vw, 184px);
+  }
+
+  .qq-info-col {
+    max-width: 480px;
+  }
+
+  .qq-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
+
+  .qq-actions .btn {
+    width: auto;
+  }
+
+  .qq-actions .copy-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 0.9rem;
+  }
+}
+
 @media (max-width: 960px) {
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
-
-  .join-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .join-card {
-    padding: 24px 20px;
-  }
 }
 
-@media (max-width: 860px) {
-  .join-grid {
+@media (max-width: 560px) {
+  .join-col {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 
-  .join-card {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 16px;
-    padding: 22px 22px;
+  .join-col .join-card {
+    padding: 22px 20px;
   }
 
-  .join-icon {
-    grid-row: 1 / span 3;
-    margin-bottom: 0;
+  .join-card-qq {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "qr"
+      "info";
+    justify-content: stretch;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 20px;
   }
 
-  .join-card h3 {
-    grid-column: 2;
-    margin-bottom: 4px;
+  .qq-qr {
+    justify-self: center;
+    width: 200px;
+    height: 200px;
   }
 
-  .join-card p {
-    grid-column: 2;
-    margin-bottom: 14px;
+  .qq-info-col {
+    max-width: none;
   }
 
-  .join-card .text-link,
-  .join-card .qq-row {
-    grid-column: 2;
-    margin-top: 0;
+  .qq-actions {
+    flex-direction: column;
   }
 
-  .join-card .qq-row {
-    max-width: 360px;
+  .qq-actions .btn {
+    width: 100%;
+  }
+
+  .qq-actions .copy-btn {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 0.86rem;
   }
 }
 
@@ -1303,23 +1491,6 @@ a {
 
   .point {
     gap: 14px;
-  }
-
-  .join-card {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 22px 20px;
-  }
-
-  .join-icon {
-    grid-row: auto;
-    margin-bottom: 14px;
-  }
-
-  .join-card h3,
-  .join-card p,
-  .join-card .text-link,
-  .join-card .qq-row {
-    grid-column: 1;
   }
 
   .project-card {
